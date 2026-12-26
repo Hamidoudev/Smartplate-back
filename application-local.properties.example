@@ -1,0 +1,16 @@
+# Copier ce fichier sous le nom  application-local.properties  (même dossier, à côté de pom.xml) puis l'adapter.
+# Il est lu automatiquement et prend le dessus sur application.properties. Ne pas le partager (mot de passe).
+
+# --- Option A : PostgreSQL installé sur ta machine (port 5432) ---
+spring.datasource.url=jdbc:postgresql://localhost:5432/SmartPlate
+spring.datasource.username=postgres
+spring.datasource.password=METTRE_TON_MOT_DE_PASSE
+
+# --- Option B : base Docker du projet (docker compose up -d db) : ne rien mettre, c'est la valeur par défaut (port 5433) ---
+
+# --- E-mail : serveur SMTP réel (rappels d'échéance). Exemple Gmail : activer la validation en deux étapes, créer un « mot de passe d'application ».
+# spring.mail.host=smtp.gmail.com
+# spring.mail.port=587
+# spring.mail.username=ton.adresse@gmail.com
+# spring.mail.password=MOT_DE_PASSE_D_APPLICATION
+# smartplate.mail.from=Mali SmartPlate <ton.adresse@gmail.com>

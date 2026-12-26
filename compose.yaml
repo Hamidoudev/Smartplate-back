@@ -1,0 +1,22 @@
+# Base de données du backend. Image PostGIS (la migration V1 active l'extension postgis).
+# Démarrer : docker compose up -d db   (la base est alors accessible sur localhost:5433)
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    container_name: smartplate-db
+    environment:
+      POSTGRES_DB: smartplate
+      POSTGRES_USER: smartplate
+      POSTGRES_PASSWORD: smartplate
+    ports:
+      - "5433:5432"   # 5433 côté machine : évite le conflit avec un PostgreSQL local sur 5432
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U smartplate -d smartplate"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pgdata:
